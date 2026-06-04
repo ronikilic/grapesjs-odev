@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS grapesjs_odev;
+
+USE grapesjs_odev;
+
+CREATE TABLE IF NOT EXISTS pages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    datetime DATETIME DEFAULT CURRENT_TIMESTAMP,
+    html LONGTEXT,
+    css LONGTEXT,
+    data JSON
+);

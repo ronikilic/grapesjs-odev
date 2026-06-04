@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>GrapesJS Web Tasarım</title>
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/grapesjs/dist/css/grapes.min.css"
+  />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial;
+      background:#f5f5f5;
+    }
+
+    #gjs{
+      height:100vh;
+      border:none;
+    }
+
+    .save-btn{
+      position:fixed;
+      top:20px;
+      right:20px;
+      z-index:9999;
+
+      background:#111827;
+      color:white;
+
+      border:none;
+      padding:14px 24px;
+
+      border-radius:10px;
+
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .save-btn:hover{
+      background:#2563eb;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<button class="save-btn" onclick="savePage()">
+  Kaydet
+</button>
+
+<div id="gjs">
+
+  <section style="padding:100px;text-align:center;background:#111827;color:white;">
+
+    <h1>GrapesJS Ödev Projesi</h1>
+
+    <p>
+      Bu alan sürükle bırak ile düzenlenebilir.
+    </p>
+
+  </section>
+
+</div>
+
+<script src="https://unpkg.com/grapesjs"></script>
+
+<script>
+
+const editor = grapesjs.init({
+
+  container: '#gjs',
+
+  fromElement: true,
+
+  height: '100vh',
+
+  storageManager: false,
+
+});
+
+async function savePage(){
+
+  const html = editor.getHtml();
+  const css = editor.getCss();
+  const data = editor.getProjectData();
+
+  const response = await fetch('/save', {
+
+    method:'POST',
+
+    headers:{
+      'Content-Type':'application/json'
+    },
+
+    body: JSON.stringify({
+      html,
+      css,
+      data
+    })
+
+  });
+
+  const result = await response.json();
+
+  alert(result.message);
+
+}
+
+</script>
+
+</body>
+</html>
